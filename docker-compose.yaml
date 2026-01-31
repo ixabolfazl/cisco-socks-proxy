@@ -1,0 +1,20 @@
+services:
+  cisco-proxy:
+    build: .
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    ports:
+      - "${SOCKS_PORT:-4080}:1080"
+    volumes:
+      - .:/app:ro
+    working_dir: /app
+    restart: unless-stopped
+    container_name: cisco-proxy
+    environment:
+      - VPN_SERVER=${VPN_SERVER}
+      - VPN_USERNAME=${VPN_USERNAME}
+      - VPN_PASSWORD=${VPN_PASSWORD}
+      - MAX_RETRIES=999
+      - RETRY_DELAY=5
